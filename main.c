@@ -14,9 +14,20 @@ int main(void)
     fclose(fp);
 
     int idx;
-    if (scanf("%d", &idx) != 1) return 0;
 
-    /* TODO: 0 <= idx && idx < size なら %02x で出力、範囲外なら NG を出力 */
+    if (scanf("%d", &idx) != 1)
+    {
+        return 0;
+    }
+
+    if (0 <= idx && idx < size)
+    {
+        printf("%02x\n", buf[idx]);
+    }
+    else
+    {
+        printf("NG\n");
+    }
 
     return 0;
 }
